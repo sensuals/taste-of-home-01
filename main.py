@@ -24,6 +24,8 @@ def check_gate(text):
     """Mirror the sealed gate: UTF-8 text, 1-200 chars, not blank."""
     if not text.strip():
         raise ValueError("entry is only whitespace")
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be one line")
     if not MIN_CHARS <= len(text) <= MAX_CHARS:
         raise ValueError(f"entry is {len(text)} chars, gate is 1-200")
     text.encode("utf-8")  # raises if not encodable
