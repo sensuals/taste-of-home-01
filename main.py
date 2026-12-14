@@ -1,18 +1,18 @@
 """Taste of Home: One Line, One Trick.
 
 Writes the single home recipe line to /output/entry.txt.
-The line names the dish (Dad's chicken paella) and the one trick
-that makes it taste like home: leaving the pan untouched for the
-last two minutes so the rice crackles into golden socarrat.
+The line names the dish (Dad's mashed potatoes) and the one trick
+that makes it taste like home: spooning a butter crater into the
+steaming middle for the gravy to pool in, while everyone pretends
+their first spoonful is not aimed straight at it.
 """
 
 import os
 
 ENTRY = (
-    "Dad's chicken paella tastes like home when he leaves it "
-    "untouched the last two minutes, so the steaming lemon-saffron "
-    "rice crackles into golden socarrat we negotiate for like "
-    "beachfront property."
+    "Dad's mashed potatoes taste like home when he spoons a butter "
+    "crater into the steaming middle for gravy to pool in, and we "
+    "all pretend our first spoonfuls aren't aimed straight at it."
 )
 
 OUTPUT_PATH = "/output/entry.txt"
@@ -21,7 +21,7 @@ MAX_CHARS = 200
 
 
 def check_gate(text):
-    """Mirror the sealed gate: UTF-8 text, 1-200 chars, not blank."""
+    """Mirror the sealed gate: one UTF-8 line, 1-200 chars, not blank."""
     if not text.strip():
         raise ValueError("entry is only whitespace")
     if "\n" in text or "\r" in text:
